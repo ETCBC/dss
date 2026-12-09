@@ -20,7 +20,7 @@ You can run your own programs off-line, and publish your work in online notebook
 
 ### The CACCHT project: Creating Annotated Corpora of Classical Hebrew Texts
 
-This dataset is developed as part of the [CACCHT project](https://github.com/CACCHT), which is a collaboration of Martijn Naaijer, Christian Canu Højgaard, Martin Ehrensvärd, Robert Rezetko, Oliver Glanz, and Willem van Peursen. The goal of CACCHT is to prepare and publish ancient Semitic texts digitally, that can be used for research and education.
+This dataset is developed as part of the [CACCHT project](https://caccht.github.io), which is a collaboration of Martijn Naaijer, Christian Canu Højgaard, Martin Ehrensvärd, Robert Rezetko, Oliver Glanz, and Willem van Peursen. The goal of CACCHT is to prepare and publish ancient Semitic texts digitally, that can be used for research and education.
 
 ### Software
 
