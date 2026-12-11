@@ -9,7 +9,7 @@
 @source=Automatic generated morphological parsing corrected by Thijs Amersfoort (11Q19, 1Qisaa, 1Q8) and Saulo de Oliveira Cantanhêde (1QpHab)
 @valueType=str
 @writtenBy=Text-Fabric
-@dateWritten=2026-12-11T20:46:54+00:00Z
+@dateWritten=2026-12-11T21:09:35+00:00Z
 
 1622277	Scribal error (a lapsus calami): the scribe wrote an alef instead of a bet.
 1622482	The final yod of MRJ (written without waw) could be read as a plural construct, "teachers of falsehood", instead of a singular written with yod.
@@ -236,6 +236,7 @@ BHSA (Isa 8:3): BZ/. Part of a compound name that BHSA treats as one word; Abegg
 1899987	Abegg: pu'al; here pi'el.
 1900076	Abegg: participle; here perfect.
 1900323	Abegg: participle; here perfect.
+1900328	Noun MD<=/ 'kinsman' with W (Abegg מוֹדַע; cf. Ruth 2:1 ketiv מידע, qere מוֹדַע). BHSA not followed: MT בְּמוֹעָדָיו, B-MW<D=/J+W.
 1900350	Abegg: perfect; here participle.
 1900358	Abegg: perfect; here participle.
 1900390	BHSA (Isa 15:3): XGR[W.

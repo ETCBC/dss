@@ -9,7 +9,7 @@
 @source=Automatic generated morphological parsing corrected by Thijs Amersfoort
 @valueType=str
 @writtenBy=Text-Fabric
-@dateWritten=2026-12-11T20:46:54+00:00Z
+@dateWritten=2026-12-11T21:09:35+00:00Z
 
 1612985	L
 1612987	SPR/:c
@@ -39331,7 +39331,7 @@ W
 >JN/:c
 M&WDD[/
 B
-MW(<D&<=/J+W
+M&WD<=/J+W
 1900330	W
 MH
 !J!<N(H===[W
