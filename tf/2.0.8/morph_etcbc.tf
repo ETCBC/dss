@@ -9,7 +9,7 @@
 @source=Automatic generated morphological parsing corrected by Thijs Amersfoort
 @valueType=str
 @writtenBy=Text-Fabric
-@dateWritten=2026-12-11T20:41:56+00:00Z
+@dateWritten=2026-12-11T20:44:53+00:00Z
 
 1612985	L
 1612987	SPR/:c
@@ -41469,7 +41469,7 @@ T&LRCJC=/~H
 !!]H]JL&JL[W
 J&WCB[/J
 >J/
-1902595	H
+1902595	H=
 Z&W>T
 L+KM&H
 H

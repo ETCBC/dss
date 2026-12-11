@@ -9,7 +9,7 @@
 @source=Automatic generated morphological parsing corrected by Thijs Amersfoort
 @valueType=str
 @writtenBy=Text-Fabric
-@dateWritten=2026-12-11T20:41:56+00:00Z
+@dateWritten=2026-12-11T20:44:53+00:00Z
 
 1613082	H
 1613086	N

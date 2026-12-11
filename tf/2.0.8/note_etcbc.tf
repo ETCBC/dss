@@ -9,7 +9,7 @@
 @source=Automatic generated morphological parsing corrected by Thijs Amersfoort (11Q19, 1Qisaa, 1Q8) and Saulo de Oliveira Cantanhêde (1QpHab)
 @valueType=str
 @writtenBy=Text-Fabric
-@dateWritten=2026-12-11T20:41:56+00:00Z
+@dateWritten=2026-12-11T20:44:53+00:00Z
 
 1622277	Scribal error (a lapsus calami): the scribe wrote an alef instead of a bet.
 1622482	The final yod of MRJ (written without waw) could be read as a plural construct, "teachers of falsehood", instead of a singular written with yod.
