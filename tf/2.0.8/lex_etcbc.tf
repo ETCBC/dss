@@ -9,7 +9,7 @@
 @source=Automatic generated morphological parsing corrected by Thijs Amersfoort
 @valueType=str
 @writtenBy=Text-Fabric
-@dateWritten=2026-12-11T20:44:53+00:00Z
+@dateWritten=2026-12-11T20:46:54+00:00Z
 
 1606869	W
 <TH
@@ -302445,7 +302445,7 @@ XRC=[
 H
 >DMH/
 HWJ
-H
+H=
 >MR[
 JYR[
 MH

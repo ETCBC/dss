@@ -9,7 +9,7 @@
 @source=Automatic generated morphological parsing corrected by Thijs Amersfoort (11Q19, 1Qisaa, 1Q8) and Saulo de Oliveira Cantanhêde (1QpHab)
 @valueType=str
 @writtenBy=Text-Fabric
-@dateWritten=2026-12-11T20:44:53+00:00Z
+@dateWritten=2026-12-11T20:46:54+00:00Z
 
 1622277	Scribal error (a lapsus calami): the scribe wrote an alef instead of a bet.
 1622482	The final yod of MRJ (written without waw) could be read as a plural construct, "teachers of falsehood", instead of a singular written with yod.
@@ -410,7 +410,8 @@ Abegg: nominal form; analysed here as verb.
 1911228	Abegg: perfect; here imperfect.
 1911339	Abegg tags the final ה as paragogic (Xh); coded as verbal ending [H= (BHSA convention).
 1911453	Hitpa'el impf 3ms (subject היכל, masc.); Abegg: 3fs (vti3fs). MT nif'al 3fs תִּוָּסֵד (BHSA !T=!](N](J&WSD[).
-1911614	Partly damaged (Abegg #); illegible letters restored as unwritten '(X'.
+1911613	Interrogative he + qal participle (Abegg Pg, vqPms; the form האומר has no yod); MT הֲיֹאמַר (impf., H=-!J!>MR[).
+Partly damaged (Abegg #); illegible letters restored as unwritten '(X'.
 1911635	Paragogic nun (Abegg Xn) coded within the verbal ending, as BHSA.
 1911945	Abegg: verb (qal passive participle); analysed here as non-verbal form.
 1912058	BHSA (Isa 46:8): W-!!]HT]>CC[W.
