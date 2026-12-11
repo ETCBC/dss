@@ -49,7 +49,7 @@ Start with the
 
 * [Martin Abegg](https://en.wikipedia.org/wiki/Martin_Abegg)
   for providing his data files to us;
-* Thijs Amersfoort (11Q19, 1Qisaa, 1Q8, 4Q56, 4Q57) and Saulo de Oliveira Cantanhêde (1QpHab)
+* Thijs Amersfoort (11Q19, 1Qisaa, 1Q8, 4Q55, 4Q56, 4Q57, 4Q58, 4Q59, 4Q60) and Saulo de Oliveira Cantanhêde (1QpHab)
   for correcting the morphological parsing of these scrolls;
 * the encoders of the ETCBC [extrabiblical](https://github.com/ETCBC/extrabiblical) dataset
   (Constantijn Sikkel and others) for the parsing of 1QS, 1QM and 1QHa;
