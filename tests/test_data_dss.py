@@ -18,7 +18,7 @@ api.makeAvailableIn(globals())
 
 Fdss, Ldss = api.F, api.L
 
-PARSED_SCROLLS = ('11Q19', '1Qisaa', '1Q8', '4Q56', '4Q57', '1QpHab', '1QS', '1QM', '1QHa')
+PARSED_SCROLLS = ('11Q19', '1Qisaa', '1Q8', '4Q55', '4Q56', '4Q57', '4Q58', '4Q59', '4Q60', '1QpHab', '1QS', '1QM', '1QHa')
 MORPHEME_FEATURES = ('g_cons', 'g_pfm_etcbc', 'g_vbs_etcbc', 'g_lex_etcbc', 'g_vbe_etcbc',
                      'g_nme_etcbc', 'uvf_etcbc', 'g_prs_etcbc')
 
@@ -120,8 +120,8 @@ def realise(morph):
 
 
 def test_morph_etcbc_realises_g_cons_in_1Qisaa():
-    """morph_etcbc of 1Qisaa realises g_cons (2.0.5, programs/fixMorph1Qisaa.py); since 2.0.6 also 11Q19 and 1Q8, since 2.0.7 4Q56 and 4Q57."""
-    scrolls = [s for s in Fdss.otype.s('scroll') if Fdss.scroll.v(s) in ('11Q19', '1Qisaa', '1Q8', '4Q56', '4Q57')]
+    """morph_etcbc of 1Qisaa realises g_cons (2.0.5, programs/fixMorph1Qisaa.py); since 2.0.6 also 11Q19 and 1Q8, since 2.0.7 4Q56 and 4Q57, since 2.0.8 4Q55, 4Q58, 4Q59 and 4Q60."""
+    scrolls = [s for s in Fdss.otype.s('scroll') if Fdss.scroll.v(s) in ('11Q19', '1Qisaa', '1Q8', '4Q55', '4Q56', '4Q57', '4Q58', '4Q59', '4Q60')]
     bad = [(w, Fdss.morph_etcbc.v(w), Fdss.g_cons.v(w)) for s in scrolls for w in Ldss.d(s, 'word')
            if Fdss.morph_etcbc.v(w) and Fdss.g_cons.v(w)
            and realise(Fdss.morph_etcbc.v(w)) != Fdss.g_cons.v(w)]
