@@ -304,7 +304,7 @@ feature | examples | description
 Words have been parsed into its morphemes according to the conventions of the
 [BHSA](https://etcbc.github.io/bhsa/).
 The parsing has been generated automatically and has subsequently been corrected by hand.
-Parsed scrolls: 11Q19 (Temple Scroll), 1Qisaa, as of version 2.0.6 1Q8 and as of version 2.0.7 4Q56 and 4Q57 and as of version 2.0.8 4Q55, 4Q58, 4Q59 and 4Q60 (Isaiah), corrected by Thijs Amersfoort,
+Parsed scrolls: 11Q19 (Temple Scroll), 1Qisaa, as of version 2.0.6 1Q8 and as of version 2.0.7 4Q56 and 4Q57 and as of version 2.0.8 4Q55, 4Q58, 4Q59 and 4Q60 and as of version 2.0.9 4Q61, 4Q62, 4Q62a, 4Q63, 4Q64, 4Q65, 4Q66, 4Q67, 4Q68, 4Q69, 4Q69a, 4Q69b, 5Q3 and Mur3 (Isaiah), corrected by Thijs Amersfoort,
 and, as of version 2.0.3, 1QpHab (Pesher Habakkuk), corrected by Saulo de Oliveira Cantanhêde.
 For these scrolls *`lex_etcbc`*, *`sp_etcbc`*, *`vs_etcbc`*, *`vt_etcbc`*, *`ps_etcbc`*, *`nu_etcbc`*
 and *`gn_etcbc`* are derived from the parsing.
