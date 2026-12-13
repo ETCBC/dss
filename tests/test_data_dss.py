@@ -6,7 +6,9 @@ from tf.fabric import Fabric
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TF_FOLDER = 'tf'
-latest_data_folder = sorted(os.listdir(os.path.join(ROOT_DIR, TF_FOLDER)))[-1]
+# sort versions numerically: 2.0.10 comes after 2.0.9
+latest_data_folder = max(os.listdir(os.path.join(ROOT_DIR, TF_FOLDER)),
+                         key=lambda v: tuple(int(x) for x in v.split('.')))
 
 TF = Fabric(locations=os.path.join(ROOT_DIR, TF_FOLDER, latest_data_folder))
 api = TF.load('''
@@ -18,7 +20,10 @@ api.makeAvailableIn(globals())
 
 Fdss, Ldss = api.F, api.L
 
-PARSED_SCROLLS = ('11Q19', '1Qisaa', '1Q8', '4Q55', '4Q56', '4Q57', '4Q58', '4Q59', '4Q60', '4Q61', '4Q62', '4Q62a', '4Q63', '4Q64', '4Q65', '4Q66', '4Q67', '4Q68', '4Q69', '4Q69a', '4Q69b', '5Q3', 'Mur3', '1QpHab', '1QS', '1QM', '1QHa')
+PARSED_SCROLLS = ('11Q19', '1Qisaa', '1Q8', '4Q55', '4Q56', '4Q57', '4Q58', '4Q59', '4Q60', '4Q61', '4Q62', '4Q62a', '4Q63', '4Q64', '4Q65', '4Q66', '4Q67', '4Q68', '4Q69', '4Q69a', '4Q69b', '5Q3', 'Mur3', '1QpHab', '1QSa', '1QS', '1QM', '1QHa')
+# words whose g_cons does not have the consonants of the scroll, on purpose:
+# 1QSa 1:16 #RW# is parsed as the scribe's correction R(>C/J (see note_etcbc)
+G_CONS_EXCEPTIONS = {1619026}
 MORPHEME_FEATURES = ('g_cons', 'g_pfm_etcbc', 'g_vbs_etcbc', 'g_lex_etcbc', 'g_vbe_etcbc',
                      'g_nme_etcbc', 'uvf_etcbc', 'g_prs_etcbc')
 
@@ -81,8 +86,8 @@ def test_allowed_values_for_feature_vs_etcbc_hebrew():
 def test_g_cons_is_equal_to_individual_cons():
     glued_cons_values = (''.join([Fdss.glyphe.v(s).upper() if Fdss.type.v(s) == 'cons' else '' for s in Ldss.d(w, 'sign')]) for w in Fdss.otype.s('word'))
     g_cons_values = (Fdss.g_cons.v(w) if Fdss.g_cons.v(w) else '' for w in Fdss.otype.s('word')) 
-    for glued, g_cons in zip(glued_cons_values, g_cons_values):
-        if glued and g_cons:
+    for w, glued, g_cons in zip(Fdss.otype.s('word'), glued_cons_values, g_cons_values):
+        if glued and g_cons and w not in G_CONS_EXCEPTIONS:
             assert len(glued) == len(g_cons)
 
 def test_morphemes_add_up_to_g_cons():
@@ -143,7 +148,8 @@ def test_g_cons_agrees_with_signs_in_parsed_scrolls():
             c == s or (s == '#' and c in 'CF') for c, s in zip(g_cons, signs))
 
     bad = [w for w in parsed_scroll_words()
-           if Fdss.g_cons.v(w) and not agrees(Fdss.g_cons.v(w), cons_signs(w))]
+           if Fdss.g_cons.v(w) and w not in G_CONS_EXCEPTIONS
+           and not agrees(Fdss.g_cons.v(w), cons_signs(w))]
 
     assert not bad, f"Failing word nodes: {bad}"
 
