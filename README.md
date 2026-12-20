@@ -34,6 +34,15 @@ The ecosystem is Python and Jupyter notebooks.
 Start with the
 [tutorial](https://nbviewer.jupyter.org/github/etcbc/dss/blob/master/tutorial/start.ipynb).
 
+### Publication
+
+The dataset is described in:
+
+* Martijn Naaijer and Thijs Amersfoort,
+  "[A Text-Fabric Dataset of the Dead Sea Scrolls](https://tidsskrift.dk/hiphilnovum/article/view/171089)",
+  *HIPHIL Novum* 11/3 (2026).
+  DOI: [10.7146/hn.171089](https://doi.org/10.7146/hn.171089)
+
 ### Authors
 
 *   [Jarod Jacobs](https://warnerpacific.academia.edu/JarodJacobs)
@@ -64,30 +73,3 @@ Click the badges to be taken to the archives. There you find ways to cite this w
 ## License
 
 This dataset is licensed under a [Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).
-
-## Related datasets
-### BHSA Family
-
-* [bhsa](https://github.com/etcbc/bhsa) Core data and feature documentation
-* [phono](https://github.com/etcbc/phono) Phonological representation of Hebrew words
-* [parallels](https://github.com/etcbc/parallels) Links between similar verses
-* [valence](https://github.com/etcbc/valence) Verbal valence for all occurrences
-  of some verbs
-* [trees](https://github.com/etcbc/trees) Tree structures for all sentences
-* [bridging](https://github.com/etcbc/bridging) Open Scriptures morphology
-  ported to the BHSA
-* [pipeline](https://github.com/etcbc/pipeline) Generate the BHSA and SHEBANQ
-  from internal ETCBC data files
-* [shebanq](https://github.com/etcbc/shebanq) Engine of the
-  [shebanq](https://shebanq.ancient-data.org) website
-
-### Extended family
-
-* [dss](https://github.com/etcbc/dss) Dead Sea Scrolls
-* [sp](https://github.com/dt-ucph/sp) Samaritan Pentateuch
-* [extrabiblical](https://github.com/etcbc/extrabiblical)
-  Extra-biblical writings from ETCBC-encoded texts
-* [syriac](https://github.com/etcbc/syriac)
-  The Peshitta and other Syriac literature
-* [syrnt](https://github.com/etcbc/syrnt)
-  Syriac translation of the New Testament
