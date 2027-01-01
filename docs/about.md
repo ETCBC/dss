@@ -20,7 +20,7 @@ a project that broke the lengthy publication monopoly held on the scrolls.
 # Provenance
 
 The contents of this repo is created during the
-[*Creating Annotated Corpora of Classical Hebrew Texts (CACCHT) project*]()
+[*Creating Annotated Corpora of Classical Hebrew Texts (CACCHT) project*](https://caccht.github.io)
 carried out by Jarod Jacobs, Martijn Naaijer, Dirk Roorda, Robert Rezetko,
 Oliver Glanz, and Willem van Peursen.
 
@@ -62,7 +62,7 @@ After conversion to Text-Fabric, the these tags have been normalized into
 separate features, such as
 *`sp` (part-of-speech)*, *`ps` (person)*, *`nu` (number)*, *`gn` (gender)*, etc.
 
-See [morphological features in TF](transcription.md#morphological-features).
+See [morphological features in TF](feature_documentation.md#morphological-features).
 
 Upon learning of the current project, Martin Abegg graciously gave permission
 to Jarod Jacobs to use his data and 
@@ -99,26 +99,22 @@ these files.
 As of data version 0.7, additional features have been added in, mostly
 adaptions of existing features to the ETCBC format, prepared by Martijn Naaijer.
 
-Version 0.9 contains clause and phrase boundaries. 
-This version is available on GitHub but is still work in process, so it is not yet
-an official release. You can work with it by means of
+Clause and phrase boundaries were introduced in version 0.9. In the current data they are
+available as `clause` and `phrase` nodes, but only for the first two columns of 1Qisaa,
+see [clause and phrase](feature_documentation.md#node-types-clause-and-phrase).
+They were made by Martijn Naaijer for the
+[CACCHT](https://github.com/ETCBC/CACCHT) project.
 
-``` sh
-text-fabric ETCBC/dss:hot --version=0.9
-```
+For a growing number of scrolls the morphological parsing has been corrected by hand,
+see [morphemes](feature_documentation.md#morphemes) for the scrolls and the versions in which
+they were added.
 
-and
+You can load the latest release by means of
 
 ``` python
-A = use("ETCBC/dss:hot", version="0.9")
+from tf.app import use
+A = use("ETCBC/dss")
 ```
-
-!!! caution "Rate limit"
-    This will load the files one by one from GitHub, make sure you have an
-    [increased rate limit]( https://annotation.github.io/text-fabric/tf/advanced/repo.html#increase-the-rate-limit)
-
-Version 1.0 will contain phrase and clause nodes, result of Martijn Naaijer working
-for the [CACCHT](https://github.com/ETCBC/CACCHT) project.
 
 The details of the data production can be found in
 [ETCBC/DSS2ETCBC](https://github.com/ETCBC/DSS2ETCBC).
@@ -126,7 +122,7 @@ The details of the data production can be found in
 ## Details of the encoding
 
 For the details of the way the DSS have been encoded into TF,
-see [transcription](transcription.md).
+see the [feature documentation](feature_documentation.md).
 
 # Acknowledgements
 

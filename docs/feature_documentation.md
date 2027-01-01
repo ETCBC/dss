@@ -47,11 +47,13 @@ this corpus we have node types for:
 
 [`sign`](#sign),
 [`word`](#word),
-[`lex`](#lex),
+[`lex`](#node-type-lex),
 [`cluster`](#cluster),
-[`line`](#line),
-[`fragment`](#fragment),
-[`scroll`](#scroll),
+[`clause`](#node-types-clause-and-phrase),
+[`phrase`](#node-types-clause-and-phrase),
+[`line`](#node-type-line),
+[`fragment`](#node-type-fragment),
+[`scroll`](#node-type-scroll),
 
 The type of every node is given by the feature
 [*`otype`*](https://annotation.github.io/text-fabric/tf/cheatsheet.html#f-node-features).
@@ -64,7 +66,7 @@ See the table below.
 
 Text-Fabric supports up to three customisable section levels.
 In this corpus we use:
-[`scroll`](#scroll) and [`fragment`](#fragment) and [`line`](#line).
+[`scroll`](#node-type-scroll) and [`fragment`](#node-type-fragment) and [`line`](#node-type-line).
 
 ## Transcription
 
@@ -214,6 +216,7 @@ feature | source | ETCBC | UNICODE | description
 *`glyph[eo]`* | `mmnw` | `MMNW]` | `ממנו` | letters of a word excluding flags and brackets
 *`intl`* | `1` `2` | | | if the physical word is on an interlinear line, this is `1`, if there are two interlinear lines at that point, the words on the first line get `1` and words on the second line gets `2`
 *`lang`* | `a` `g` | | | language, `a` is Aramaic, `g` is Greek, absent means Hebrew
+*`lang_etcbc`* | `Hebrew` `Aramaic` `Greek` | | | language of a word, as a full name; also present on signs
 *`lex_etcbc`* | `mIN` | `MIn` | `מִן` | consonantal lexeme of a word in ETCBC encoding
 *`lex[eo]`* | `mIN` | `MIn` | `מִן` | lexeme of a word
 *`punc[eo]`* | `.` | `00` | `׃` | punctuation at the end of a word
@@ -230,6 +233,7 @@ feature | examples | description
 --- | --- | ---
 *`biblical`* | `1` `2` | 1 or 2 if this word is biblical material, otherwise absent, see section on biblical
 *`book`* | `Gen` `1Q1` | the book of the corresponding passage
+*`book_etcbc`* | `Genesis` `2_Samuel` `1Q4` | the book of the corresponding passage, with the full book name instead of the abbreviation in *`book`*; empty if there is no corresponding passage
 *`chapter`* | `3` `f6` | the chapter of the corresponding passage
 *`verse`* | `1` `2` | the verse of the corresponding passage
 *`halfverse`* | `a` `b` (the only values)| the half-verse of the corresponding passage
@@ -341,6 +345,7 @@ feature | examples | description
 *`g_vbe_etcbc`* | `W` `TJ` `TH` `H` | verbal ending
 *`g_nme_etcbc`* | `JM` `J` `T` `WT` | nominal ending
 *`g_prs_etcbc`* | `W` `K` `HM` `NW` | pronominal suffix
+*`uvf_etcbc`* | `H` `N` `J` `W` | univalent final: a final consonant that is not part of the lexeme, the ending or the suffix, marked by `~` in *`morph_etcbc`*, e.g. the `J` in `BLTJ` (`BLT/~J:c`)
 *`g_cons`* | `JVM>` `<JRJ` | consonantal representation of the whole word
 *`lex_etcbc`* | `VM>[` `<JR/` | lexeme of the word in BHSA transliteration (see also the general description above)
 *`lex_utf8_etcbc`* | `טמא` `עִיר` | lexeme of the word in Hebrew UNICODE
@@ -361,7 +366,7 @@ The string also contains characters that indicate, among other things, vowel let
 lexeme letters that are not realised in the word, and the state of nouns.
 For the full encoding, see the BHSA documentation.
 
-## Node type [`lex`](#lex)
+## Node type [`lex`](#node-type-lex)
 
 The type of lexemes, as found in the lexeme field of the source data files.
 
@@ -428,11 +433,22 @@ feature | examples | description
 ------- | ------ | ------
 *`biblical`* | `1` `2` | 1 or 2 if this cluster is biblical material, otherwise absent, see section on biblical
 
-## Node type [`line`](#line)
+## Node types `clause` and `phrase`
+
+Clauses and phrases, made by Martijn Naaijer.
+
+**N.B.** These nodes cover only a small part of the corpus: the first two columns of 1Qisaa,
+with 125 clauses and 315 phrases. A query with `clause` or `phrase` gives no results for other material.
+
+feature | examples | description
+------- | ------ | ------
+*`nr`* | `1` `125` | sequence number of the clause or phrase; clauses and phrases are numbered separately
+
+## Node type [`line`](#node-type-line)
 
 Section level 3.
 
-Subdivision of a containing [`fragment`](#fragment).
+Subdivision of a containing [`fragment`](#node-type-fragment).
 Corresponds to a set of source data lines with the same value in the `line` column.
 
 feature | values | description
@@ -447,11 +463,21 @@ other number. We have converted this situation to a sequence of lines numbered a
 `0.1`, `0.1`, etc. Hence the number of a line is not always an integer.
 So we store the number in a feature named `label`, instead of number.
 
-## Node type [`fragment`](#fragment)
+Similar lines are connected by means of an edge feature:
+
+feature | values | description
+------- | ------ | ------
+*`sim`* | `60` - `100` | similarity between two lines, as a percentage of the common material with respect to the combined material
+
+Use `E.sim.b(line)` to get all lines that are similar to `line`, together with the similarity.
+See also the
+[tutorial on similar lines](https://nbviewer.jupyter.org/github/ETCBC/dss/blob/master/tutorial/similarLines.ipynb).
+
+## Node type [`fragment`](#node-type-fragment)
 
 Section level 2.
 
-Subdivision of a containing [`scroll`](#scroll).
+Subdivision of a containing [`scroll`](#node-type-scroll).
 Corresponds to a set of source data lines with the same value in the `fragment` column.
 
 For non-biblical scrolls, the fragment is usually called `column`. 
@@ -462,7 +488,7 @@ feature | values | description
 *`fragment`* | `f3` | label of a fragment or column of a scroll
 *`scroll`* | `1Q1` | short name of a scroll
 
-## Node type [`scroll`](#scroll)
+## Node type [`scroll`](#node-type-scroll)
 
 Section level 1.
 
