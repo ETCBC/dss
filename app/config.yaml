@@ -13,8 +13,8 @@ dataDisplay:
       method:  layoutTrans
 docs:
   docPage: about
-  featureBase: '{docBase}/transcription.md'
-  featurePage: transcription
+  featureBase: '{docBase}/feature_documentation.md'
+  featurePage: feature_documentation
 interfaceDefaults:
   lineNumbers: false
 provenanceSpec:

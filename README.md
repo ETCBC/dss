@@ -5,7 +5,6 @@
 [![SWH](https://archive.softwareheritage.org/badge/origin/https://github.com/ETCBC/dss/)](https://archive.softwareheritage.org/browse/origin/https://github.com/ETCBC/dss/)
 [![DOI](https://zenodo.org/badge/168822533.svg)](https://zenodo.org/badge/latestdoi/168822533)
 [![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
-[![Project Status: WIP – Initial development is in progress, but there has not yet been a stable, usable release suitable for the public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
 
 # The CACCHT Dead Sea Scrolls dataset
 
@@ -31,7 +30,30 @@ The ecosystem is Python and Jupyter notebooks.
 
 ### Getting started
 
-Start with the
+Install Text-Fabric:
+
+``` sh
+pip install "text-fabric[all]"
+```
+
+Load the latest release of the dataset in a Jupyter notebook. The data is downloaded the first time you do this:
+
+``` python
+from tf.app import use
+A = use("ETCBC/dss", hoist=globals())
+```
+
+For example, find the verbs in the Community Rule (1QS) and show the first ten:
+
+``` python
+results = A.search('''
+scroll scroll=1QS
+  word sp=verb
+''')
+A.table(results, end=10)
+```
+
+Continue with the
 [tutorial](https://nbviewer.jupyter.org/github/etcbc/dss/blob/master/tutorial/start.ipynb).
 
 ### Publication
